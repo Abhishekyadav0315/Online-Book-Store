@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BookBarn — Online Bookstore</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="brand">📚 <strong>BookBarn</strong></div>
+
+    <div class="controls">
+      <select id="categoryFilter" class="select">
+        <option value="All">All categories</option>
+      </select>
+
+      <select id="sortSelect" class="select">
+        <option value="popular">Sort: Popular</option>
+        <option value="price-asc">Price ↑</option>
+        <option value="price-desc">Price ↓</option>
+        <option value="rating">Top rated</option>
+      </select>
+
+      <input id="search" placeholder="Search title or author..." class="search" />
+
+      <button id="cartBtn" class="btn">Cart (<span id="cartCount">0</span>)</button>
+
+      <div id="authArea">
+        <button id="openLogin" class="btn ghost">Login</button>
+        <button id="openSignup" class="btn ghost">Sign up</button>
+      </div>
+      <div id="userArea" class="hidden">
+        <span id="userLabel"></span>
+        <button id="openAdmin" class="btn ghost hidden">Admin</button>
+        <button id="logoutBtn" class="btn ghost">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <aside class="sidebar">
+      <h3>Filters</h3>
+      <div class="filter-group">
+        <label><input type="checkbox" id="filterBestseller"> Bestseller</label>
+        <label><input type="checkbox" id="filterNew"> New arrivals</label>
+        <label><input type="checkbox" id="filterSale"> On sale</label>
+      </div>
+      <hr />
+      <h4>Admin</h4>
+      <button id="openAdminPanel" class="btn">Open Admin Panel</button>
+    </aside>
+
+    <section class="catalog">
+      <div id="bookGrid" class="grid"></div>
+    </section>
+  </main>
+
+  <!-- PRODUCT DETAILS MODAL -->
+  <div id="productModal" class="modal hidden">
+    <div class="modal-card">
+      <button class="close" data-close>&times;</button>
+      <div class="modal-body" id="productDetails"></div>
+    </div>
+  </div>
+
+  <!-- CART PANEL -->
+  <div id="cartPanel" class="slide-panel hidden">
+    <div class="panel-head">
+      <h3>Your Cart</h3>
+      <button class="close" data-close-panel>&times;</button>
+    </div>
+    <div id="cartItems" class="panel-body"></div>
+    <div class="panel-foot">
+      <div>Total: ₹<span id="cartTotal">0</span></div>
+      <div class="panel-actions">
+        <button id="checkoutBtn" class="btn">Checkout</button>
+        <button id="clearCart" class="btn ghost">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGIN / SIGNUP MODAL -->
+  <div id="authModal" class="modal hidden">
+    <div class="modal-card small">
+      <button class="close" data-close>&times;</button>
+      <div class="modal-body" id="authBody"></div>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL -->
+  <div id="adminPanel" class="modal hidden">
+    <div class="modal-card large">
+      <button class="close" data-close>&times;</button>
+      <div class="modal-body">
+        <h3>Admin — Manage Books</h3>
+        <form id="adminForm" class="admin-form">
+          <input id="bookId" type="hidden" />
+          <input id="titleInput" placeholder="Title" required />
+          <input id="authorInput" placeholder="Author" required />
+          <input id="categoryInput" placeholder="Category" required />
+          <input id="priceInput" placeholder="Price (INR)" required type="number" step="0.01" />
+          <input id="ratingInput" placeholder="Rating (0-5)" type="number" step="0.1" />
+          <input id="coverInput" placeholder="Cover image URL (optional)" />
+          <div class="form-actions">
+            <button type="submit" class="btn">Save</button>
+            <button type="button" id="resetAdmin" class="btn ghost">Reset</button>
+          </div>
+        </form>
+
+        <hr />
+        <div id="adminList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT MODAL -->
+  <div id="checkoutModal" class="modal hidden">
+    <div class="modal-card">
+      <button class="close" data-close>&times;</button>
+      <div class="modal-body">
+        <h3>Checkout</h3>
+        <form id="checkoutForm" class="checkout-form">
+          <input id="fullname" placeholder="Full name" required />
+          <input id="email" placeholder="Email" type="email" required />
+          <input id="address" placeholder="Address" required />
+          <div class="form-actions">
+            <button type="submit" class="btn">Place Order</button>
+            <button type="button" id="cancelCheckout" class="btn ghost">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    © <span id="year"></span> BookBarn — demo frontend (data stored locally)
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
